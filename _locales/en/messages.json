@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Tab Groups Uppercase" },
+  "extDescription": { "message": "Renames tab groups (Claude, Codex, …) to uppercase." },
+  "actionTitle": { "message": "Tab Groups Uppercase" }
+}
