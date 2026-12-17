@@ -1,4 +1,4 @@
-![Tab Groups Uppercase](docs/cover.png)
+![Tab Groups Uppercase](docs/preview.png)
 
 # Tab Groups Uppercase
 
