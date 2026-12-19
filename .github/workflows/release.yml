@@ -1,0 +1,26 @@
+# Push a tag like v1.4.0 (same as "version" in manifest.json) → GitHub zips the extension
+# and attaches the ZIP to a new release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the version
+        run: |
+          v=$(jq -r .version manifest.json)
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "manifest.json says $v, tag is $GITHUB_REF_NAME"; exit 1; }
+      - name: Zip the extension
+        run: |
+          mkdir -p dist/tab-groups-uppercase
+          cp -R manifest.json background.js _locales icons dist/tab-groups-uppercase/
+          cd dist && zip -r "tab-groups-uppercase-${GITHUB_REF_NAME#v}.zip" tab-groups-uppercase
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Tab Groups Uppercase ${GITHUB_REF_NAME#v}" --generate-notes
